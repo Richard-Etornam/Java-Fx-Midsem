@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #0D1117; -fx-font-family: 'Verdana';" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.template.MainController">
+
+    <!-- TABLE AT TOP -->
+    <top>
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #1A1A2E;">
+            <Label style="-fx-font-size: 22px; -fx-text-fill: #FFA500; -fx-font-weight: bold;" text="Student Records Overview" />
+            <TableView fx:id="studentTable" prefHeight="242.0" prefWidth="658.0" style="-fx-background-color: #101420;                               -fx-control-inner-background: #1A1A2E;                               -fx-text-fill: white;                               -fx-font-size: 13px;                               -fx-border-color: #FFA500;                               -fx-border-width: 2;" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="Student ID" />
+                    <TableColumn fx:id="nameColumn" text="Full Name" />
+                    <TableColumn fx:id="programmeColumn" text="Programme" />
+                    <TableColumn fx:id="levelColumn" text="Level" />
+                    <TableColumn fx:id="gpaColumn" text="GPA" />
+                    <TableColumn fx:id="emailColumn" text="Email" />
+                    <TableColumn fx:id="phoneColumn" text="Phone" />
+                    <TableColumn fx:id="statusColumn" text="Status" />
+                </columns>
+            </TableView>
+        </VBox>
+    </top>
+
+    <!-- FORM IN CENTER -->
+    <center>
+        <GridPane hgap="15" prefHeight="216.0" prefWidth="688.0" style="-fx-padding: 25; -fx-background-color: #1B1B2F; -fx-background-radius: 10;" vgap="15">
+            <!-- Row 1 -->
+            <Label style="-fx-text-fill: #FFA500;" text="Student ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="studentIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label style="-fx-text-fill: #FFA500;" text="Full Name:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="fullNameField" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <!-- Row 2 -->
+            <Label style="-fx-text-fill: #FFA500;" text="Programme:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="programmeField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label style="-fx-text-fill: #FFA500;" text="Level:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="levelField" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <!-- Row 3 -->
+            <Label style="-fx-text-fill: #FFA500;" text="GPA:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="gpaField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label style="-fx-text-fill: #FFA500;" text="Email:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+            <!-- Row 4 -->
+            <Label style="-fx-text-fill: #FFA500;" text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <!-- Row 5: Status -->
+            <Label style="-fx-text-fill: #FFA500;" text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ComboBox fx:id="statusBox" promptText="Select Status" style="-fx-background-color: #101420; -fx-text-fill: white;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15" />
+                <ColumnConstraints percentWidth="35" />
+                <ColumnConstraints percentWidth="15" />
+                <ColumnConstraints percentWidth="35" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+    </center>
+
+    <!-- BOTTOM BUTTONS -->
+    <bottom>
+        <VBox fillWidth="true" prefHeight="105.0" prefWidth="688.0" spacing="10" style="-fx-padding: 15; -fx-background-color: #1A1A2E;">
+
+            <!-- Main Action Buttons -->
+            <HBox alignment="CENTER" fillHeight="true" spacing="15">
+                <Button fx:id="addStudentButton" onAction="#handleAddStudent" style="-fx-background-color: #22C55E; -fx-text-fill: #101420; -fx-font-weight: bold; -fx-font-size: 14px;" text="Add Student" />
+                <Button fx:id="editStudentButton" onAction="#handleEditStudent" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" text="Edit Details" />
+                <Button fx:id="deleteStudentButton" onAction="#handleDeleteStudent" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" text="Remove Student" />
+                <Button fx:id="clearButton" onAction="#handleClearForm" style="-fx-background-color: #A78BFA; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" text="Clear Form" />
+                <Button fx:id="reportsButton" onAction="#openReportsWindow" style="-fx-background-color: #FACC15; -fx-text-fill: #101420; -fx-font-weight: bold; -fx-font-size: 14px;" text="View Reports" />
+            </HBox>
+
+            <!-- Filter & Sort Buttons -->
+            <HBox alignment="CENTER_RIGHT" fillHeight="true" spacing="10">
+                <ComboBox fx:id="programmeFilter" onAction="#handleProgrammeFilter" prefWidth="160" promptText="Filter by Programme" style="-fx-background-color: #1A1A2E; -fx-text-fill: white; -fx-font-size: 13px;" />
+                <Button onAction="#handleSortByGpa" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 13px;" text="Sort by GPA" />
+                <Button onAction="#handleSortByName" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 13px;" text="Sort by Name" />
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

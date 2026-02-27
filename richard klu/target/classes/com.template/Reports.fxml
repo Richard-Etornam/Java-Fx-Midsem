@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ReportsController"
+            style="-fx-background-color: #141E30; -fx-font-family: 'Verdana';">
+
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="18" style="-fx-background-color: #243B55; -fx-padding: 25;">
+
+            <Label text="Academic Performance Dashboard"
+                   style="-fx-font-size: 26px; -fx-text-fill: #4FC3F7; -fx-font-weight: bold;"/>
+
+            <!-- GPA INPUT SECTION (NOW SEPARATED ABOVE BUTTONS) -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Filter by Minimum GPA:"
+                       style="-fx-text-fill: #FFFFFF; -fx-font-size: 15px;"/>
+
+                <TextField fx:id="gpaThresholdField"
+                           prefWidth="150"
+                           promptText="Enter GPA value"
+                           style="-fx-background-color: #141E30;
+                                  -fx-text-fill: #4FC3F7;
+                                  -fx-border-color: #4FC3F7;
+                                  -fx-border-radius: 5;
+                                  -fx-font-size: 14px;"/>
+            </HBox>
+
+            <!-- ACTION BUTTONS MOVED TO NEW ROW -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+
+                <Button onAction="#handleLoadReport"
+                        text="Generate Summary"
+                        style="-fx-background-color: #00E676;
+                               -fx-text-fill: #141E30;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Button onAction="#handleClearReport"
+                        text="Clear Results"
+                        style="-fx-background-color: #FF5252;
+                               -fx-text-fill: white;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button onAction="#handleImportCSV"
+                        text="Upload CSV Data"
+                        style="-fx-background-color: #29B6F6;
+                               -fx-text-fill: #141E30;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Button onAction="#handleExportCSV"
+                        text="Download CSV Report"
+                        style="-fx-background-color: #FFCA28;
+                               -fx-text-fill: #141E30;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <!-- TABLE SECTION -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 30;">
+
+            <Label text="Filtered Student Performance Records"
+                   style="-fx-text-fill: #4FC3F7;
+                          -fx-font-size: 19px;
+                          -fx-font-weight: bold;"/>
+
+            <TableView fx:id="reportTable"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-control-inner-background: #243B55;
+                              -fx-border-color: #4FC3F7;
+                              -fx-border-width: 2;
+                              -fx-text-fill: white;
+                              -fx-font-size: 13px;">
+
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="100" text="Student ID"/>
+                    <TableColumn fx:id="nameColumn" prefWidth="150" text="Student Name"/>
+                    <TableColumn fx:id="programmeColumn" prefWidth="120" text="Programme"/>
+                    <TableColumn fx:id="levelColumn" prefWidth="80" text="Year Level"/>
+                    <TableColumn fx:id="gpaColumn" prefWidth="80" text="Current GPA"/>
+                    <TableColumn fx:id="emailColumn" prefWidth="170" text="Email"/>
+                    <TableColumn fx:id="phoneColumn" prefWidth="120" text="Phone"/>
+                    <TableColumn prefWidth="100" text="Academic Status"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>
